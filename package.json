@@ -1,0 +1,61 @@
+{
+    "name": "root",
+    "version": "1.0.0",
+    "private": true,
+    "engines": {
+        "node": "22 | 24"
+    },
+    "scripts": {
+        "start": "backstage-cli repo start",
+        "build:backend": "yarn workspace backend build",
+        "build:all": "backstage-cli repo build --all",
+        "build-image": "yarn workspace backend build-image",
+        "tsc": "tsc",
+        "tsc:full": "tsc --skipLibCheck false --incremental false",
+        "clean": "backstage-cli repo clean",
+        "test": "CI=true lerna run --scope '@aws/*' test",
+        "test:all": "backstage-cli repo test --coverage",
+        "test:e2e": "playwright test",
+        "fix": "backstage-cli repo fix",
+        "lint": "backstage-cli repo lint --since origin/main",
+        "lint:all": "backstage-cli repo lint",
+        "prettier:check": "prettier --check .",
+        "new": "backstage-cli new --scope internal",
+        "check-licenses": "yarn lerna exec --scope '@aws/*' --concurrency 1 -- 'bash $LERNA_ROOT_PATH/hack/license-checker.sh'"
+    },
+    "workspaces": {
+        "packages": [
+            "packages/*",
+            "plugins/**"
+        ]
+    },
+    "devDependencies": {
+        "@backstage/cli": "^0.34.3",
+        "@backstage/e2e-test-utils": "^0.1.1",
+        "@playwright/test": "^1.32.3",
+        "@spotify/prettier-config": "^12.0.0",
+        "@types/license-checker": "^25",
+        "concurrently": "^9.0.0",
+        "lerna": "^9.0.0",
+        "license-checker": "^25.0.1",
+        "lint-staged": "^16.1.2",
+        "node-gyp": "^9.0.0",
+        "prettier": "^2.3.2",
+        "typescript": "~5.9.0"
+    },
+    "resolutions": {
+        "@types/react": "^18",
+        "@types/react-dom": "^18"
+    },
+    "prettier": "@spotify/prettier-config",
+    "lint-staged": {
+        "*.{js,jsx,ts,tsx,mjs,cjs}": [
+            "eslint --fix",
+            "prettier --write"
+        ],
+        "*.{json,md}": [
+            "prettier --write"
+        ]
+    },
+    "packageManager": "yarn@4.12.0"
+}
